@@ -1,6 +1,6 @@
 namespace time_stopwatch;
 import std;
-import .internal.core;
+import .internal.time_stopwatch_core;
 
 struct Stopwatch {
     running:             bool = false,
@@ -18,7 +18,7 @@ fn stopwatch_diagnostic(rc: i64) -> const u8[:] {
 
 fn start(sw: Stopwatch&, now_ns: i64) -> i64 {
     if sw.running { return 0; }
-    if core::checked_delta(now_ns, sw.last_ns) < 0 { return 2; }
+    if time_stopwatch_core::checked_delta(now_ns, sw.last_ns) < 0 { return 2; }
     sw.running = true;
     sw.last_ns = now_ns;
     return 0;
@@ -26,7 +26,7 @@ fn start(sw: Stopwatch&, now_ns: i64) -> i64 {
 
 fn pause(sw: Stopwatch&, now_ns: i64) -> i64 {
     if !sw.running { return 1; }
-    let d = core::checked_delta(now_ns, sw.last_ns);
+    let d = time_stopwatch_core::checked_delta(now_ns, sw.last_ns);
     if d < 0 { return 2; }
     sw.elapsed_ns += d;
     sw.last_ns = now_ns;
