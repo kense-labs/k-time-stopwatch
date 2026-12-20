@@ -1,6 +1,6 @@
 # k-time-stopwatch
 
-K0053 · 分段计时 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0053 · 分段计时 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 单调分段秒表状态机，支持启动、暂停、继续与分段计时，拒绝未运行分段与时钟回退，确保各分段之和严格等于累计总时长。
 
@@ -11,7 +11,7 @@ K0053 · 分段计时 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import time_stopwatch;`：
 
 ```sh
-k add kense-labs/k-time-stopwatch --version "^0.1.0"
+k add kense-labs/k-time-stopwatch --version "^0.1.1"
 k lock
 k audit
 ```
