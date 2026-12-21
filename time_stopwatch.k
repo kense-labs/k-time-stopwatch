@@ -10,13 +10,13 @@ struct Stopwatch {
     laps:                i64  = 0,
 }
 
-fn stopwatch_diagnostic(rc: i64) -> const u8[:] {
+inline fn stopwatch_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "stopwatch not running"; }
     return "monotonic clock regression";
 }
 
-fn start(sw: Stopwatch&, now_ns: i64) -> i64 {
+inline fn start(sw: Stopwatch&, now_ns: i64) -> i64 {
     if sw.running { return 0; }
     if time_stopwatch_core::checked_delta(now_ns, sw.last_ns) < 0 { return 2; }
     sw.running = true;
@@ -24,7 +24,7 @@ fn start(sw: Stopwatch&, now_ns: i64) -> i64 {
     return 0;
 }
 
-fn pause(sw: Stopwatch&, now_ns: i64) -> i64 {
+inline fn pause(sw: Stopwatch&, now_ns: i64) -> i64 {
     if !sw.running { return 1; }
     let d = time_stopwatch_core::checked_delta(now_ns, sw.last_ns);
     if d < 0 { return 2; }
@@ -34,7 +34,7 @@ fn pause(sw: Stopwatch&, now_ns: i64) -> i64 {
     return 0;
 }
 
-fn split_elapsed(sw: Stopwatch&, now_ns: i64, lap_ns: i64&, total_ns: i64&) -> i64 {
+inline fn split_elapsed(sw: Stopwatch&, now_ns: i64, lap_ns: i64&, total_ns: i64&) -> i64 {
     lap_ns = 0;
     total_ns = sw.elapsed_ns;
     if !sw.running { return 1; }
